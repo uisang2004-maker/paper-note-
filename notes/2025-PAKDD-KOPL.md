@@ -21,10 +21,8 @@
 
 | 항목 | 내 정리 |
 | --- | --- |
-| 입력은 무엇이고 출력은 무엇인가 | 입력: 텍스트를 입력하면 음소 표현과 문자와 형태소가 섞인 시퀀스로 나뉘어 입력된다.
-출력: 임의의 단어 w에 대한 음소 표현과 단어표현 |
-| 주요 구성 요소 (Figure 1 기준, 블록별로) |   1. word Rep.Model(Fw)= w를 구성하는 문자와 형태소가 섞인 시퀀스를 입력으로 받는 모델 2. Phoneme Rep.Model(Fp)=국제 음성기호IPA로 구성되는 w에 대응하는 음소들의 목록  3. Mixup F(w) = λFp(pw) + (1−λ)Fw(w): 음소 표현과 단어 표현을 비율 λ(=0.1)로 섞어 두 표현을 균형 있게 결합
-⇒ F(w)가 사전학습된 단어 임베딩 v_w를 맞히도록 대조 학습(contrastive loss)으로 Fp, Fw를 함께 학습 |
+| 입력은 무엇이고 출력은 무엇인가 | 입력: 텍스트를 입력하면 음소 표현과 문자와 형태소가 섞인 시퀀스로 나뉘어 입력된다.<br>출력: 임의의 단어 w에 대한 음소 표현과 단어표현 |
+| 주요 구성 요소 (Figure 1 기준, 블록별로) | 1. word Rep.Model(Fw)= w를 구성하는 문자와 형태소가 섞인 시퀀스를 입력으로 받는 모델<br>2. Phoneme Rep.Model(Fp)=국제 음성기호IPA로 구성되는 w에 대응하는 음소들의 목록<br>3. Mixup F(w) = λFp(pw) + (1−λ)Fw(w): 음소 표현과 단어 표현을 비율 λ(=0.1)로 섞어 두 표현을 균형 있게 결합<br>⇒ F(w)가 사전학습된 단어 임베딩 v_w를 맞히도록 대조 학습(contrastive loss)으로 Fp, Fw를 함께 학습 |
 | 기존 방법과 가장 다른 점 | 기존 음소를 이용한 NLP 모델 연구들은 말뭉치에서 전용 트랜스포머를 사전학습 시키거나 철자오류를 별도로 탐지 및 교정하는 작업이 필요했다. + 다른 연구들은 음시퀀스 정렬 문제나 강제정렬 문제만을 다루었다. |
 | 하위모델 | 서로 다른 표현을 하위 모델에 넣어 하위 모델 학습시킨다.⇒ 음소와 텍스트 양쪽에서 모달리티별 특징을 학습한다. + 손실 L_P, L_W를 도입해 e의 형태론적 정보, p의 음소적 정보에 집중 + 혼합 표현 m에 대한 추가 손실 L_M을 도입해 서로 다른 양식 간의 연결에 집중하도록 설계함. (Z_P, Z_W, Z_M은 각 입력에 대한 예측 점수이고, 추론 때 이 셋을 평균해 최종 예측) |
 
@@ -32,16 +30,9 @@
 
 | 항목 | 내 정리 |
 | --- | --- |
-| 사용한 데이터셋·과제 | **KOLD**  **KLUE-TC**  **NSMC ⇒ 문장분류
-KLUE-DP KLUE-NER ⇒ 시퀀스 태깅** |
-| 비교 대상 (baseline) | 한국어 OOV단어 임베딩 생성하는 SISG(jm),misK, SISG(BTS)
-영어 OOV 단어 임베딩 생성하는 MIMICK LOVE GRM 
-+Ensemble: 3가지 LOVE 체크포인트 사용하는 앙상블 모델 |
-| 평가 지표 | KOLD KLUE-TC⇒macro F1, 
-NSMC에 대해 accuracy,
-KLUE-DP에 대해 LAS
-KLUE-NER에 대해  개체수준 macro F1
-+각데이터셋의 부분집합을 추가 평가 세트로 사용 |
+| 사용한 데이터셋·과제 | **문장 분류**: KOLD, KLUE-TC, NSMC<br>**시퀀스 태깅**: KLUE-DP, KLUE-NER |
+| 비교 대상 (baseline) | 한국어 OOV단어 임베딩 생성하는 SISG(jm),misK, SISG(BTS)<br>영어 OOV 단어 임베딩 생성하는 MIMICK LOVE GRM<br>+Ensemble: 3가지 LOVE 체크포인트 사용하는 앙상블 모델 |
+| 평가 지표 | KOLD KLUE-TC⇒macro F1,<br>NSMC에 대해 accuracy,<br>KLUE-DP에 대해 LAS<br>KLUE-NER에 대해  개체수준 macro F1<br>+각데이터셋의 부분집합을 추가 평가 세트로 사용 |
 | 가장 중요한 결과 표 / 숫자 | Table 3: Performances on the downstream tasks. “OOV” and “Orig.” denote the OOV subset of the dataset and its original counterpart, respectively. |
 | 성능이 **크게 오른** 경우 | 음소표현을 포함해서 fine tunig 한 경우 |
 | 성능이 **약하거나 안 오른** 경우 | 음소 표현만 단독으로 사용한 경우 성능이 가장 낮음 (Table 4 1행, 예: KLUE-TC OOV 29.0, KLUE-NER OOV 54.2). 또 음소 표현을 빼면(6행) 전체 모델(7행)보다 성능이 떨어짐 |
