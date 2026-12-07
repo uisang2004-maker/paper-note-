@@ -6,7 +6,7 @@
 
 | 날짜 | 논문 | 학회 | 주제 | 정리 |
 |---|---|---|---|---|
-| 진행 중 | Handling Korean Out-of-Vocabulary Words with Phoneme Representation Learning | PAKDD 2025 | 한국어 OOV, 음소 표현 | [노트](notes/2025-PAKDD-KOPL.md) |
+| 2026-12-07 | Handling Korean Out-of-Vocabulary Words with Phoneme Representation Learning | PAKDD 2025 | 한국어 OOV, 음소 표현 | [노트](notes/2025-PAKDD-KOPL.md) |
 
 ## 정리 방식
 
